@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* School-atlas palette: pale sea, printed ink, soft political tints. */
+:root {
+  color-scheme: light;
+  --sea: #e3eef1; --paper: #fbfdfd; --ink: #13263a; --muted: #4c6173; --line: #c2d2d9; --stamp: #b3331b; --link: #17579c; --stamp-ink: #ffffff;
+  --t0: #f4c9ae; --t1: #cde2b3; --t2: #f3e1a0; --t3: #dacbea; --t4: #b9dbdd; --border: #5b7284;
+  --nda: #d9730d; --india: #2a6fdb; --other: #1f9d6b; --central: #b9c4cb;
+  --s0: #cce3fd; --s1: #9dc8f7; --s2: #519ced; --s3: #2370cd; --s4: #0f4a96;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --sea: #0c1721; --paper: #132330; --ink: #e8f0f4; --muted: #a3b6c3; --line: #2a4050; --stamp: #ff8a66; --link: #86bdf7; --stamp-ink: #1c0d07;
+  --t0: #85583f; --t1: #567044; --t2: #7d6e35; --t3: #66557f; --t4: #406f75; --border: #0c1721;
+  --nda: #d9730d; --india: #3f83e8; --other: #1f9d6b; --central: #465a68;
+  --s0: #12304f; --s1: #1757ac; --s2: #257de0; --s3: #6aabf1; --s4: #b6d5f8;
+}
+@theme inline {
+  --color-sea: var(--sea); --color-paper: var(--paper); --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line);
+  --color-stamp: var(--stamp); --color-stamp-ink: var(--stamp-ink); --color-link: var(--link);
+  --font-sans: var(--font-mukta), "Noto Sans", system-ui, sans-serif;
+  --font-display: var(--font-rozha), Georgia, serif;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 7.5rem; }
+body { background: var(--sea); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+h3 { font-weight: 700; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+
+.map-state { stroke: var(--border); stroke-width: 0.7; stroke-linejoin: round; cursor: pointer; transition: fill 200ms; outline: none; }
+.map-outline { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; pointer-events: none; }
+.map-label { font-weight: 700; fill: var(--ink); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--paper); stroke-opacity: 0.75; stroke-width: 2.4px; stroke-linejoin: round; }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
