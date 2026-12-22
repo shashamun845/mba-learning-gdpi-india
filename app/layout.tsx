@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Mukta, Rozha_One } from "next/font/google";
 import { Header } from "@/components/header";
 import { NewsPanel } from "@/components/news-panel";
+import { VisitorCount } from "@/components/visitor-count";
 import { SITE } from "@/lib/site";
 import { STATES } from "@/data/states";
 import "./globals.css";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p>
               Made by <a className="font-bold text-link underline underline-offset-4" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">Shashwat Mundada</a>
             </p>
+            <VisitorCount />
             <p className="flex flex-wrap gap-x-6 gap-y-2">
               <a className="text-link underline underline-offset-4" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a className="text-link underline underline-offset-4" href={SITE.repo} target="_blank" rel="noopener noreferrer">Source code on GitHub</a>
