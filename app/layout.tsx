@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Mukta, Rozha_One } from "next/font/google";
 import { Header } from "@/components/header";
 import { NewsPanel } from "@/components/news-panel";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p className="w-full text-sm text-muted">Free and open source, made for interview prep. Map shapes are simplified. Check important facts against the linked sources before you quote them.</p>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );

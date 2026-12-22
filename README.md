@@ -47,6 +47,8 @@ Change `AS_OF` in `data/current.ts` when you recheck the facts. Pull requests wi
 
 The footer shows how many unique visitors the site has had. Each browser is counted once, using a cookie that only says it has been counted. The total is kept by [Abacus](https://abacus.jasoncameron.dev), a free counter service that only our server talks to. Set `COUNTER_KEY` to a long random string in production to turn it on. Without it, the footer leaves the count out.
 
+The site also uses [Vercel Web Analytics](https://vercel.com/docs/analytics), which is free of cookies and shows the site owner which pages people read. It only runs on Vercel.
+
 ## Sources and limits
 
 - Sources are linked under each section on the site. They include the Election Commission, PIB, MoSPI, UNDP report summaries, newspapers and Wikipedia.
